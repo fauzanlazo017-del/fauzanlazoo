@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonton Security Lab</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{min-height:100vh;background:radial-gradient(circle at top,#243c68,transparent 50%),linear-gradient(135deg,#080d19,#111c32);color:white;display:flex;justify-content:center;align-items:center;padding:20px}
+.container{width:100%;max-width:430px;background:rgba(17,29,52,.96);border:1px solid #34496d;border-radius:18px;padding:30px;box-shadow:0 15px 50px #0008}
+.logo{text-align:center;font-size:30px;font-weight:900;letter-spacing:3px;color:#e7bd68}
+.subtitle{text-align:center;color:#aabbd3;font-size:12px;margin:8px 0 25px;letter-spacing:2px}
+.warning{background:#332a19;color:#f3ce82;border:1px solid #806333;padding:12px;border-radius:9px;font-size:12px;line-height:1.6;margin-bottom:22px}
+label{display:block;font-size:13px;color:#d5dfef;margin:15px 0 7px}
+input,select{width:100%;padding:13px;border-radius:8px;border:1px solid #405475;background:#0b1425;color:white;outline:none}
+input:focus,select:focus{border-color:#e7bd68}
+button{width:100%;padding:14px;border:0;border-radius:8px;background:linear-gradient(90deg,#b9873e,#f0d18a);color:#182033;font-weight:bold;cursor:pointer;margin-top:24px;font-size:15px}
+button:hover{filter:brightness(1.1)}
+.result{display:none;margin-top:20px;padding:15px;border-radius:9px;background:#122d28;border:1px solid #32765d;line-height:1.8;font-size:13px}
+.footer{text-align:center;color:#8293ac;font-size:11px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">MOONTON</div>
+  <div class="subtitle">SECURITY LAB</div>
+  <div class="warning">⚠️ WEBSITE DEMONSTRASI EDUKASI. Bukan situs resmi Moonton. Jangan masukkan email, password, OTP, atau informasi akun asli.</div>
+  <h3>Account Identification</h3>
+  <form id="simulationForm">
+    <label for="userId">User ID</label>
+    <input type="text" id="userId" placeholder="Contoh: 123456789" required maxlength="20" inputmode="numeric">
+    <label for="serverId">Server ID / Zone ID</label>
+    <input type="text" id="serverId" placeholder="Contoh: 1234" required maxlength="10" inputmode="numeric">
+    <label for="region">Server Region</label>
+    <select id="region">
+      <option value="Indonesia">Indonesia</option><option value="Asia">Asia</option>
+      <option value="Europe">Europe</option><option value="America">America</option>
+    </select>
+    <button type="submit">Jalankan Simulasi</button>
+  </form>
+  <div class="result" id="result" aria-live="polite">
+    <h3>Simulasi Berhasil!</h3>
+    <p>User ID: <span id="showUser"></span></p>
+    <p>Server ID: <span id="showServer"></span></p>
+    <p>Region: <span id="showRegion"></span></p>
+    <hr style="margin:10px 0;border-color:#32765d">
+    <p>Identifikasi akun berhasil disimulasikan.</p>
+    <p>Tidak ada data yang dikirim atau disimpan.</p>
+  </div>
+  <div class="footer">EDUCATIONAL SECURITY PROJECT<br>Independent demonstration — Not affiliated with Moonton.</div>
+</div>
+<script>
+document.getElementById("simulationForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const userId = document.getElementById("userId").value.trim();
+  const serverId = document.getElementById("serverId").value.trim();
+  const region = document.getElementById("region").value;
+  if (!/^\\d+$/.test(userId) || !/^\\d+$/.test(serverId)) {
+    alert("ID harus berupa angka.");
+    return;
+  }
+  document.getElementById("showUser").textContent = userId;
+  document.getElementById("showServer").textContent = serverId;
+  document.getElementById("showRegion").textContent = region;
+  document.getElementById("result").style.display = "block";
+});
+</script>
+</body>
+</html>
